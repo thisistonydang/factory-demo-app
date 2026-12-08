@@ -40,6 +40,9 @@ function RootDocument({ children }: { readonly children: ReactNode }) {
       </head>
       <body>
         {children}
+        <footer className="py-4 text-center text-sm text-zinc-600 dark:text-zinc-400">
+          Built by the factory
+        </footer>
         <Scripts />
       </body>
     </html>
