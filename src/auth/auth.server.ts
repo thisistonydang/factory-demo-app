@@ -1,7 +1,4 @@
-import {
-  createAuthServer,
-  extractNeonAuthCookies,
-} from "@neon/auth/server";
+import { createAuthServer, extractNeonAuthCookies } from "@neon/auth/server";
 import { getRequest, setCookie } from "@tanstack/react-start/server";
 
 import { authCookieSecret, env } from "../env.server";
