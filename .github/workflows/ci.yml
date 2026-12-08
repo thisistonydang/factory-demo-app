@@ -29,6 +29,15 @@ jobs:
           node-version: 24
           cache: npm
 
+      # Lockfiles written behind a private npm proxy point at hosts this
+      # runner can't reach, and npm ci then hangs instead of failing.
+      - name: Check package-lock.json uses the public npm registry
+        run: |
+          if grep -n '"resolved": "' package-lock.json | grep -v '"resolved": "https://registry.npmjs.org/'; then
+            echo "::error file=package-lock.json::Some packages don't resolve to https://registry.npmjs.org/. Replace that host in package-lock.json."
+            exit 1
+          fi
+
       - run: npm ci
       - run: npm run typecheck
       - run: npm run build
