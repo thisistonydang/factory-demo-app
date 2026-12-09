@@ -5,6 +5,7 @@ import { type ComponentProps, useState } from "react";
 
 import { AuthProvider } from "@/components/auth/auth-provider";
 import { Auth } from "@/components/auth/auth";
+import { SiteFooter } from "@/components/site-footer";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
@@ -39,8 +40,11 @@ export function AuthPage() {
         redirectTo="/"
       >
         <TooltipProvider>
-          <main className="flex min-h-screen items-center justify-center p-4">
-            <Auth path={path} />
+          <main className="flex min-h-screen flex-col p-4">
+            <div className="flex flex-1 items-center justify-center">
+              <Auth path={path} />
+            </div>
+            <SiteFooter />
           </main>
         </TooltipProvider>
         <Toaster />

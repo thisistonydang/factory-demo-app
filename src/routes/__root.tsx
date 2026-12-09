@@ -9,6 +9,7 @@ import type { ReactNode } from "react";
 
 import { getSessionUser } from "../auth/auth.functions";
 import type { RouterContext } from "../router";
+import { SiteFooter } from "../components/site-footer";
 import stylesheet from "../style.css?url";
 
 export const Route = createRootRouteWithContext<RouterContext>()({
@@ -67,7 +68,7 @@ function Message({
   readonly title: string;
 }) {
   return (
-    <main className="min-h-screen bg-emerald-50 px-4 py-18 text-emerald-950 dark:bg-zinc-950 dark:text-zinc-100">
+    <main className="flex min-h-screen flex-col bg-emerald-50 px-4 py-18 text-emerald-950 dark:bg-zinc-950 dark:text-zinc-100">
       <div className="mx-auto w-full max-w-2xl">
         <h1 className="mt-1 mb-3 text-4xl font-bold tracking-[-0.04em]">
           {title}
@@ -84,6 +85,7 @@ function Message({
           Back to your todos
         </Link>
       </div>
+      <SiteFooter />
     </main>
   );
 }
