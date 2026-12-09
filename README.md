@@ -148,6 +148,12 @@ The auth components are vendored from the Better Auth UI shadcn registry. `src/c
 - A session revoked elsewhere can look valid for up to 5 minutes, because server checks trust the session cookie cache (`sessionDataTtl`, 300 seconds by default).
 - Server functions rely on Start's default CSRF middleware, which Start only installs when there's no `src/start.ts`. If you add one, add `createCsrfMiddleware` back.
 
+## Live site on Vercel
+
+This copy of the app runs on Vercel, in the Vercel project `factory-demo-app`. Vercel's GitHub integration deploys every push to `main`. Other branches, such as the factory's `factory/...` pull request branches, don't deploy: `vercel.json` turns them off, so there are no preview deployments. The server runs in `cle1` (Cleveland), next to the Neon database in `us-east-2`.
+
+The Vercel project has the production variables from "Deploying elsewhere" below. The live origin is listed in `neon.ts` and trusted in Managed Better Auth. The database isn't migrated on deploy, so a change to `src/schema.ts` needs `npm run db:push` against the production branch by hand.
+
 ## Deploying elsewhere
 
 This template doesn't host the app. To run it on your own host:
