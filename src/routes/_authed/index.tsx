@@ -6,6 +6,7 @@ import {
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 
+import { SiteFooter } from "../../components/site-footer";
 import { NotSyncedYetError, todosCollection } from "../../todos.collection";
 import { loadTodos } from "../../todos.functions";
 
@@ -84,7 +85,7 @@ function TodosPage() {
   }
 
   return (
-    <main className="min-h-screen bg-emerald-50 px-4 py-18 text-emerald-950 dark:bg-zinc-950 dark:text-zinc-100">
+    <main className="flex min-h-screen flex-col bg-emerald-50 px-4 py-18 text-emerald-950 dark:bg-zinc-950 dark:text-zinc-100">
       <div className="mx-auto w-full max-w-2xl">
         <header className="flex items-end justify-between gap-6">
           <div>
@@ -181,6 +182,7 @@ function TodosPage() {
           ))}
         </ul>
       </div>
+      <SiteFooter />
     </main>
   );
 }
