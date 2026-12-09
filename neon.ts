@@ -5,7 +5,12 @@ export default defineConfig({
   auth: true,
   preview: {
     realtime: {
-      allowedOrigins: ["http://localhost:3000"],
+      allowedOrigins: [
+        "http://localhost:3000",
+        // The live site on Vercel. See "Live site on Vercel" in the README.
+        "https://factory-demo-app-jet.vercel.app",
+        "https://factory-demo-app-tonydang.vercel.app",
+      ],
     },
   },
 });
