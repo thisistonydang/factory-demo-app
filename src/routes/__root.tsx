@@ -68,7 +68,7 @@ function Message({
   readonly title: string;
 }) {
   return (
-    <main className="flex min-h-screen flex-col bg-purple-50 px-4 py-18 text-purple-950 dark:bg-zinc-950 dark:text-zinc-100">
+    <main className="flex min-h-screen flex-col bg-emerald-50 px-4 py-18 text-emerald-950 dark:bg-zinc-950 dark:text-zinc-100">
       <div className="mx-auto w-full max-w-2xl">
         <h1 className="mt-1 mb-3 text-4xl font-bold tracking-[-0.04em]">
           {title}
@@ -79,7 +79,7 @@ function Message({
           </p>
         ) : null}
         <Link
-          className="font-bold text-purple-700 hover:underline dark:text-purple-400"
+          className="font-bold text-emerald-700 hover:underline dark:text-emerald-400"
           to="/"
         >
           Back to your todos
