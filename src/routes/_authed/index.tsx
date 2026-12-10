@@ -97,7 +97,7 @@ function TodosPage() {
             </h1>
           </div>
           <output
-            className={`mb-4.5 text-[13px] ${isReady ? "text-red-700 dark:text-red-400" : "text-zinc-500 dark:text-zinc-400"}`}
+            className={`mb-4.5 text-[13px] ${isReady ? "font-semibold text-zinc-800 dark:text-zinc-200" : "text-zinc-500 dark:text-zinc-400"}`}
           >
             {isReady ? "live" : "connecting"}
           </output>
@@ -128,9 +128,10 @@ function TodosPage() {
 
         {notice ? (
           <p
-            className={`mt-3 mb-0 text-[13px] ${notice.tone === "error" ? "text-red-600 dark:text-red-400" : "text-zinc-600 dark:text-zinc-400"}`}
+            className={`mt-3 mb-0 text-[13px] ${notice.tone === "error" ? "font-bold text-red-800 dark:text-red-300" : "text-zinc-600 dark:text-zinc-400"}`}
             role={notice.tone === "error" ? "alert" : "status"}
           >
+            {notice.tone === "error" ? "Error: " : ""}
             {notice.text}
           </p>
         ) : null}
@@ -171,7 +172,7 @@ function TodosPage() {
               </label>
               <button
                 aria-label={`Delete ${todo.title}`}
-                className="cursor-pointer bg-transparent p-2 text-xs font-medium text-zinc-500 hover:text-red-600 disabled:cursor-default disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500 dark:text-zinc-400 dark:hover:text-red-400"
+                className="cursor-pointer bg-transparent p-2 text-xs font-medium text-zinc-500 hover:text-red-600 disabled:cursor-default disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-500 dark:text-zinc-400 dark:hover:text-red-400"
                 disabled={todo.$hasPendingWrites}
                 onClick={() => track(collection.delete(todo.id))}
                 type="button"
