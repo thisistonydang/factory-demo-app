@@ -119,7 +119,7 @@ function TodosPage() {
             required
           />
           <button
-            className="cursor-pointer rounded-xl bg-emerald-600 px-4 py-3 font-bold text-white hover:bg-emerald-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500"
+            className="cursor-pointer rounded-xl bg-emerald-700 px-4 py-3 font-bold text-white hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500"
             type="submit"
           >
             Add item
